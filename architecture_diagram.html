@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture Flowchart</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; background-color: #f4f4f4; margin: 0; }
+        .container { background-color: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .instructions { text-align: center; margin-bottom: 20px; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <h3>Right-click the diagram below and select "Save image as..." to download the PNG.</h3>
+    </div>
+    <div class="container">
+        <pre class="mermaid">
+        graph TD
+            classDef main fill:#2b5c8f,stroke:#fff,stroke-width:2px,color:#fff,font-weight:bold;
+            classDef branch fill:#e2ecf5,stroke:#2b5c8f,stroke-width:2px,color:#333;
+
+            A[1. Raw Learner Recall Metrics]:::main --> B[2. Preprocessing and State Encoding]:::main
+            B --> C[3. Hybrid Cognitive & Deep Q-Learning Encoder]:::main
+            C --> D[4. Forgetting Trajectories & Q-Value Embeddings]:::main
+            D --> E[5. Adaptive Interval Selector]:::main
+            E --> F[6. Explainable AI Layer]:::main
+            F --> G[7. Review Interval Classification]:::main
+            
+            G --> H[Short Spacing Interval]:::branch
+            G --> I[Long Spacing Interval]:::branch
+        </pre>
+    </div>
+</body>
+</html>

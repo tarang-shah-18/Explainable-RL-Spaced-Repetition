@@ -1,0 +1,92 @@
+# RL-Driven Spaced Repetition: Ebbinghaus-DDQN Framework
+
+## Authors
+**Tarang Shah** and **Vijay Sangolgi**
+
+## Overview
+This project implements a Reinforcement Learning (RL) approach to optimize spaced repetition scheduling for learners. By leveraging a **Double Deep Q-Network (DDQN)** agent, the system dynamically schedules flashcard reviews to maximize long-term memory retention while minimizing the total number of reviews (cost). It bridges cognitive science (Ebbinghaus forgetting curves) with deep reinforcement learning.
+
+## Key Features & Contributions
+1. **Cognitive Foundation:** Models human memory decay using the exponential forgetting curve.
+2. **Synthetic Learner Population:** Utilizes parameters extracted from the Duolingo Half-Life Regression (HLR) dataset.
+3. **Double DQN Agent:** An RL agent trained to balance the trade-off between studying too often and studying too rarely.
+4. **Multi-Model Benchmarking:** Outperforms traditional spaced repetition algorithms (SM-2, Fixed intervals, HLR).
+5. **OOD Generalization:** Exhibits strong zero-shot generalization.
+6. **Explainability & Transparency:** Incorporates gradient saliency and policy heatmaps.
+
+## System Architecture
+
+Here is a high-level overview of the data pipeline and workflow:
+
+```mermaid
+graph TD
+    classDef main fill:#2b5c8f,stroke:#fff,stroke-width:2px,color:#fff,font-weight:bold;
+    classDef branch fill:#e2ecf5,stroke:#2b5c8f,stroke-width:2px,color:#333;
+
+    A[1. Raw Learner Recall Metrics]:::main --> B[2. Preprocessing and State Encoding]:::main
+    B --> C[3. Hybrid Cognitive & Deep Q-Learning Encoder]:::main
+    C --> D[4. Forgetting Trajectories & Q-Value Embeddings]:::main
+    D --> E[5. Adaptive Interval Selector]:::main
+    E --> F[6. Explainable AI Layer]:::main
+    F --> G[7. Review Interval Classification]:::main
+    
+    G --> H[Short Spacing Interval]:::branch
+    G --> I[Long Spacing Interval]:::branch
+```
+
+The framework consists of several core components:
+- `rl_core/`: Contains the environment definitions (MDP) and the RL agents.
+- `configs/`: Hyperparameter configurations.
+- `experiments/`: Scripts for running training pipelines, ablation studies, etc.
+- `results/`: Output directories for trained models, evaluation metrics, and visualization plots.
+- `data/`: Processed datasets and learner profiles.
+
+## Intended Use
+This repository serves as the empirical codebase for evaluating RL-based scheduling systems against traditional algorithms. It includes all necessary scripts to reproduce the training curves, Pareto frontiers, statistical significance tests, and explainability heatmaps presented in the accompanying research paper.
+
+## Usage & Commands
+
+Here is the complete set of commands to run the different components of the project. Run these from the project root directory.
+
+### Core Pipelines
+- **Verify Environment:** Test the Gym Environment configuration.
+  ```bash
+  python launcher.py
+  ```
+- **Run DDQN Benchmarks:** Run the empirical baseline benchmarks, generalization testing, and policy visualization.
+  ```bash
+  python benchmark.py
+  ```
+- **Run Full IEEE Experiment Pipeline:** Run comprehensive Tabular Q-Learning vs baselines pipeline.
+  ```bash
+  python experiments/run_pipeline.py
+  ```
+
+### Training
+Scripts to train specific RL agents under different conditions:
+- **Train DDQN:** `python experiments/training/train_ddqn.py`
+- **Train Standard DQN:** `python experiments/training/train_dqn.py`
+- **Train for Generalization Testing:** `python experiments/training/train_generalization.py`
+- **Train Multi-Item Environment:** `python experiments/training/train_multi_item.py`
+
+### Evaluation
+Scripts to evaluate pre-trained models:
+- **Evaluate Models against Baselines:** `python experiments/evaluation/evaluate_models.py`
+- **Evaluate OOD Generalization:** `python experiments/evaluation/evaluate_generalization.py`
+
+### Analysis & Explainability
+Scripts to generate deep insights into model scheduling decisions:
+- **Run Ablation Studies:** `python experiments/analysis/run_ablation_study.py`
+- **Generate Explainability Plots:** `python experiments/analysis/run_explainability.py`
+- **Run Statistical Significance Tests:** `python experiments/analysis/run_statistical_tests.py`
+
+### Optimization
+- **Run Hyperparameter Search:** `python experiments/optimization/hyperparameter_search.py`
+
+### Tests
+Run the unit test suite:
+- **Using pytest:** `pytest tests/`
+- **Using unittest:** `python -m unittest discover tests/`
+
+### Miscellaneous
+- **Fetch Architecture Diagram:** `python fetch_mermaid.py`

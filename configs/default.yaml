@@ -1,0 +1,18 @@
+# Experiment Configuration
+global:
+  seed: 42
+  total_time: 30.0  # 30-day simulation
+  n_learners: 5
+
+environment:
+  h0_mean: 6.0
+  h0_std: 3.0
+  review_cost: 0.05
+
+agent:
+  n_episodes: 2000
+  alpha: 0.15
+  gamma: 0.95
+  epsilon_initial: 1.0
+  epsilon_decay: 0.998
+  epsilon_min: 0.01
