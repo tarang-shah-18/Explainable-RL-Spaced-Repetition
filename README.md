@@ -33,9 +33,19 @@ Evaluated against standard spaced repetition algorithms on empirical learner dis
 | Random               | 13.72%         | 0.274               | 2.20            |
 
 - **Retention Dominance:** Achieves up to **+80%** better retention than the industry-standard SM-2 algorithmic baseline under bounded review limits.
-- **Model-Free Adaptability:** The DDQN adapts dynamically to any learner archetype purely through interaction, without needing pre-calculated mathematical parameters.
 - **Efficiency:** The RL agent learns to optimally expand review intervals for well-known items, significantly lowering scheduling cost while aggressively prioritizing difficult concepts.
 - **Statistical Significance:** The DDQN outperforms traditional baselines (SM-2, Fixed) with high statistical significance ($p < 0.01$).
+
+### Model Capabilities Comparison
+
+While standard algorithms rely on rigid, hardcoded equations, our RL approach thrives on adaptability. The table below illustrates why the Double DQN represents a structural leap forward:
+
+| Algorithm            | Requires Mathematical Priors? | Dynamically Adapts to Novel Learners? | Model-Free? | Overall Practicality |
+|----------------------|:---:|:---:|:---:|:---|
+| **Double DQN (Ours)**| **No** 🚫 | **Yes** ✅ | **Yes** ✅ | **High** (Learns from scratch, handles noisy real-world data) |
+| Half-Life Regression | Yes (Oracle) ⚠️ | No 🚫 | No 🚫 | **Low** (Requires massive historical datasets to fit parameters) |
+| SM-2 Algorithm       | Yes (Rigid) ⚠️ | No 🚫 | No 🚫 | **Medium** (Static industry standard) |
+| Fixed Intervals      | No 🚫 | No 🚫 | N/A | **Low** (Ignores learner feedback) |
 
 *Note: All performance graphs (Pareto Frontier, h(t) Trajectories, Action Distributions, and Generalization Matrices) are formatted for IEEE layout and are available in the `results/` directory.*
 
