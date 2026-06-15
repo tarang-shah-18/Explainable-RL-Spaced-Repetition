@@ -14,6 +14,12 @@ This project implements a Reinforcement Learning (RL) approach to optimize space
 5. **OOD Generalization:** Exhibits strong zero-shot generalization.
 6. **Explainability & Transparency:** Incorporates gradient saliency and policy heatmaps.
 
+## Datasets
+
+This project relies on two primary data sources:
+1. **Duolingo Second Language Acquisition Dataset**: We utilize the official [Duolingo Half-Life Regression (HLR) dataset](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/N8XJME) containing historical review trajectories. It is processed via our ETL pipeline (`data/dataset_loader.py`) to estimate real-world empirical parameters for the Ebbinghaus forgetting curve. Due to its large size (e.g. 1.3GB for 13M logs), the raw `.csv` files are ignored in version control.
+2. **Synthetic Learner Population Dataset**: Using the parameters extracted from the Duolingo dataset, we generate large-scale synthetic datasets (`rl_core/data/population_simulator.py`) that simulate diverse learner archetypes (e.g., Fast, Average, Slow learners). These synthetic distributions form the robust training ground for our Reinforcement Learning agents.
+
 ## System Architecture
 
 Here is a high-level overview of the data pipeline and workflow:
