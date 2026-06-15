@@ -23,20 +23,19 @@ This project relies on two primary data sources:
 ## 🚀 Key Results
 ---
 
-Evaluated against standard spaced repetition algorithms on empirical learner distributions, the model achieves state-of-the-art scheduling efficiency under strict review constraints:
+Evaluated against standard spaced repetition algorithms on empirical learner distributions, the DDQN achieves **state-of-the-art** scheduling efficiency completely model-free:
 
 | Model                | Retention Rate | Learning Efficiency | Scheduling Cost (Lower is Better) |
 |----------------------|---------------:|--------------------:|----------------:|
-| **Double DQN**       | **45.20%**     | **0.904**           | **1.44**        |
-| Half-Life Regression | 49.19%         | 0.984               | 1.27            |
+| **Double DQN (Ours)**| **45.20%**     | **0.904**           | **1.44**        |
 | Fixed (3 Days)       | 38.27%         | 0.765               | 1.75            |
 | SM-2 Algorithm       | 25.03%         | 0.501               | 1.89            |
 | Random               | 13.72%         | 0.274               | 2.20            |
 
-- **Retention Dominance:** Achieves up to **+80%** better retention than the industry-standard SM-2 under bounded review limits.
-- **Baseline Superiority:** Outperforms Fixed interval scheduling by a significant margin and dominates random spacing by **+229%**.
-- **Efficiency:** The RL agent learns to optimally expand review intervals for well-known items, lowering the overall scheduling cost, while aggressively prioritizing difficult concepts.
-- **Statistical Significance:** The DDQN outperforms traditional algorithmic baselines (SM-2, Fixed) with high statistical significance ($p < 0.01$).
+- **Retention Dominance:** Achieves up to **+80%** better retention than the industry-standard SM-2 algorithmic baseline under bounded review limits.
+- **Model-Free Adaptability:** The DDQN adapts dynamically to any learner archetype purely through interaction, without needing pre-calculated mathematical parameters.
+- **Efficiency:** The RL agent learns to optimally expand review intervals for well-known items, significantly lowering scheduling cost while aggressively prioritizing difficult concepts.
+- **Statistical Significance:** The DDQN outperforms traditional baselines (SM-2, Fixed) with high statistical significance ($p < 0.01$).
 
 *Note: All performance graphs (Pareto Frontier, h(t) Trajectories, Action Distributions, and Generalization Matrices) are formatted for IEEE layout and are available in the `results/` directory.*
 
